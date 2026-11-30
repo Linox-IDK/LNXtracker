@@ -86,10 +86,30 @@ public class TileVM : Notify
 }
 
 /// <summary>One row of the odds list under the grid: icon, name, "1 in N" and (percent).</summary>
+public class WeekSection : Notify
+{
+    public int Number { get; init; }
+    public DateTime End { get; init; }
+    public string HeroIcon { get; init; } = "";
+    public string WeekLabel { get; init; } = "";
+    public string Title { get; init; } = "";
+    public Brush AccentBrush { get; init; } = Brushes.White;
+    public ObservableCollection<TileVM> Tiles { get; } = new();
+    string found = "", endLabel = "", countdown = "";
+    public string FoundText { get => found; set => Set(ref found, value); }
+    public string EndLabel { get => endLabel; set => Set(ref endLabel, value); }
+    public string Countdown { get => countdown; set => Set(ref countdown, value); }
+}
+
+public record OddsIcon(string Path, Brush Bg);
+
 public class OddsRow : Notify
 {
     public string Name { get; init; } = "";
     public string Icon { get; init; } = "";
+    /// <summary>The pictures shown in the row (the gold outfit row shows every week's skin, like fortnite.bot).</summary>
+    public List<OddsIcon> Icons { get; init; } = new();
+    public Thickness NameMargin => new(Icons.Count * 50 + 12, 0, 0, 0);
     public Brush IconBg { get; init; } = Brushes.Transparent;
     /// <summary>Drop slot ("token", "outfit"...) and its normal "1 in N" rate.</summary>
     public string DropId { get; init; } = "";
@@ -269,6 +289,7 @@ public class DropsVM : Notify
         Audio = new JamPlayer(state.Settings.Volume, VolumeChanged);
         foreach (var w in DropsData.Weeks)
             Weeks.Add(new WeekTab { Number = w.Number, Label = Loc.F("WEEK {0}", w.Number), Available = w.Available });
+        Weeks.Add(new WeekTab { Number = 0, Label = Loc.T("GOLDEN WEEK"), Available = DropsData.Weeks.Count(w => w.Available) >= 5 });
         Select(CurrentWeekNumber());
     }
 
@@ -283,6 +304,7 @@ public class DropsVM : Notify
 
     public void Select(int number)
     {
+        if (number == 0) { SelectGolden(); return; }
         var def = DropsData.Weeks.FirstOrDefault(w => w.Number == number && w.Available);
         if (def == null) return;
         week = def;
@@ -294,8 +316,22 @@ public class DropsVM : Notify
         Title = def.Title;
         HeroIcon = $"/Assets/{def.HeroIcon}.png";
 
+        Golden = false; Sections.Clear();
         Tiles.Clear();
+        foreach (var t in BuildTiles(def)) Tiles.Add(t);
         Odds.Clear();
+        foreach (var d in DropsData.Drops.Where(d => d.Listed)) Odds.Add(MakeOdds(d, def, false));
+        hourKnown = false; CheckHour();   // fills the rates (boosted ones during a Treasure Hour)
+        UpdateFoundText();
+        Refresh();
+        Tick();
+    }
+
+    /// <summary>The 9x2 tile grid of one week.</summary>
+    List<TileVM> BuildTiles(WeekDef def)
+    {
+        int number = def.Number;
+        var list = new List<TileVM>();
         foreach (var d in DropsData.Drops)
         {
             // the token is the same item every week, so it has one shared "found" flag
@@ -315,16 +351,69 @@ public class DropsVM : Notify
                 Kind = d.Kind, Tier = d.Tier, Unknown = item.Unknown, Video = item.Video, Song = item.Song, IsLoading = d.Id == "loading" && !item.NoImage, IsGizmo = d.Id.StartsWith("gizmo"), IsToken = d.Id == "token",
             };
             tile.SetFoundSilently(IsFound(key));
-            Tiles.Add(tile);
-
-            if (d.Listed)
-                Odds.Add(new OddsRow { Name = d.ListName, DropId = d.Id, BaseOneIn = d.OneIn,
-                                       Icon = $"/Assets/{item.Icon}.png", IconBg = Palette(d.Kind) });
+            list.Add(tile);
         }
-        hourKnown = false; CheckHour();   // fills the rates (boosted ones during a Treasure Hour)
-        UpdateFoundText();
+        return list;
+    }
+
+    OddsRow MakeOdds(DropDef d, WeekDef def, bool golden)
+    {
+        var item = def.Items![d.Id];
+        var icons = new List<string> { $"/Assets/{item.Icon}.png" };
+        if (golden && d.Id != "token" && !d.Id.StartsWith("gizmo"))
+            icons = DropsData.Weeks.Where(w => w.Available && w.Items != null && w.Items.TryGetValue(d.Id, out var it) && !it.Unknown && !it.NoImage)
+                             .Select(w => $"/Assets/{w.Items![d.Id].Icon}.png").ToList();
+        int oneIn = golden && DropsData.GoldenOneIn.TryGetValue(d.Id, out var g) ? g : d.OneIn;
+        return new OddsRow { Name = d.ListName, DropId = d.Id, BaseOneIn = oneIn, Icon = icons[0], IconBg = Palette(d.Kind),
+                             Icons = icons.Select(p => new OddsIcon(p, Palette(d.Kind))).ToList() };
+    }
+
+    public bool Golden { get => golden; private set { if (Set(ref golden, value)) { Raise(nameof(GoldenVisible)); Raise(nameof(NormalVisible)); } } }
+    bool golden;
+    public string GoldenNote => Loc.T("Every week's prizes are in chests at once, and Gold Outfits drop twice as often.");
+    public Visibility GoldenVisible => golden ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility NormalVisible => golden ? Visibility.Collapsed : Visibility.Visible;
+    public ObservableCollection<WeekSection> Sections { get; } = new();
+
+    /// <summary>Golden Week (fortnite.bot/treasure): every week's prizes at once, with the odds of that week.</summary>
+    void SelectGolden()
+    {
+        CloseModal();
+        follow = false;
+        foreach (var t in Weeks) t.IsSelected = t.Number == 0;
+        Golden = true;
+        Sections.Clear();
+        var lastWeek = DropsData.Weeks.Last(w => w.Available && w.Items != null);
+        foreach (var def in DropsData.Weeks.Where(w => w.Available && w.Items != null))
+        {
+            var sec = new WeekSection
+            {
+                Number = def.Number, End = lastWeek.EndUtc, HeroIcon = $"/Assets/{def.HeroIcon}.png",
+                WeekLabel = Loc.F("WEEK {0} · {1}", def.Number, def.Range), Title = def.Title,
+                AccentBrush = Frozen(new SolidColorBrush((Color)ColorConverter.ConvertFromString(def.AccentHex))),
+            };
+            foreach (var t in BuildTiles(def)) sec.Tiles.Add(t);
+            Sections.Add(sec);
+        }
+        Odds.Clear();
+        foreach (var d in DropsData.Drops.Where(d => d.Listed)) Odds.Add(MakeOdds(d, lastWeek, true));
+        Odds.Add(new OddsRow { Name = Loc.T("Any Treasure"), DropId = "any", BaseOneIn = DropsData.GoldenAnyTreasure });
+        AccentBrush = Frozen(new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D4AF37")));
+        hourKnown = false; CheckHour();
+        UpdateGoldenSections();
         Refresh();
-        Tick();
+    }
+
+    void UpdateGoldenSections()
+    {
+        var left = (Sections.FirstOrDefault()?.End ?? DateTime.UtcNow) - DateTime.UtcNow;
+        if (left < TimeSpan.Zero) left = TimeSpan.Zero;
+        foreach (var sec in Sections)
+        {
+            sec.FoundText = Loc.F("{0}/{1} FOUND", sec.Tiles.Count(t => t.CheckVisibility == Visibility.Visible && t.Found), DropsData.Drops.Count(d => d.Trackable));
+            sec.EndLabel = left == TimeSpan.Zero ? Loc.T("ENDED") : Loc.T("ENDS IN");
+            sec.Countdown = left == TimeSpan.Zero ? "" : $"{(int)left.TotalDays}:{left.Hours:00}:{left.Minutes:00}:{left.Seconds:00}";
+        }
     }
 
     // older saves stored the token per week ("w1:token"): any of those counts as the shared token
@@ -337,7 +426,7 @@ public class DropsVM : Notify
         if (key == "token")
             foreach (var k in state.Found.Keys.Where(k => k == "token" || k.EndsWith(":token")).ToList()) state.Found.Remove(k);
         if (value) state.Found[key] = true; else state.Found.Remove(key);
-        UpdateFoundText();
+        UpdateFoundText(); if (golden) UpdateGoldenSections();
         save();
     }
 
@@ -355,11 +444,12 @@ public class DropsVM : Notify
         var now = DateTime.UtcNow;
         CheckHour();
         if (follow && CurrentWeekNumber() != week.Number) { Select(CurrentWeekNumber()); return; }   // next week just started
-        foreach (var w in Weeks)
+        foreach (var w in Weeks.Where(t => t.Number > 0))
         {
             var d = DropsData.Weeks.First(x => x.Number == w.Number);
             w.Ended = now >= d.EndUtc; w.Live = d.StartUtc <= now && now < d.EndUtc;
         }
+        if (golden) { UpdateGoldenSections(); return; }
         bool ended = now >= week.EndUtc;
         bool inactive = ended || now < week.StartUtc;                       // over, or not started yet
         foreach (var t in Tiles) { t.Dim = inactive; t.Locked = inactive; }   // only the live week's rewards can be ticked

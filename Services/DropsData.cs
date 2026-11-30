@@ -127,6 +127,10 @@ public static class DropsData
 
     // Rates (per chest) as published for the Treasure Hunters mini season. Same table every week; the items themselves change.
     // Grid is 9 columns x 2 rows.
+    /// <summary>Golden Week rates (fortnite.bot/treasure): every week's prizes are in chests at once. Slots not listed keep their normal rate.</summary>
+    public static readonly Dictionary<string, int> GoldenOneIn = new() { ["outfit"] = 156_250, ["vehicle"] = 1_563, ["pickaxe"] = 114, ["jam"] = 78, ["loading"] = 54 };
+    public const int GoldenAnyTreasure = 21;
+
     public static readonly List<DropDef> Drops = new()
     {
         new("token",   "Pirate Shop Access",           137_500,   "token",  "supreme",  0, 0, 2, 2, true,  "center", 175, Floats: true),
