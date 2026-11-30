@@ -2,6 +2,11 @@
 
 Every update of LNXtracker (called LNXcounter until v1.25.1), newest first. Download any version from the [Releases](../../releases) page.
 
+## v1.27.0
+**Weeks 4 and 5**
+- **Weeks 4 and 5 are complete**, with the real names and pictures of every prize. Week 4: Solid Gold Kasane Teto, Solid Gold High Tide and Wavecutter, Gold Lamborghini Urus SE decal, Wellerman, Oscar's Wraps. Week 5: Solid Gold Captain X, Solid Gold Roasted Meat, Gold Mercedes-AMG G 63 decal II, I Follow Rivers (The Magician Remix), Jones and the Straw Hats.
+- **New Treasure Hour:** the Dec 5 special, 11:00 AM to 1:20 PM EST, is in the countdown (its boosts are not published yet, so the usual ones are shown).
+
 ## v1.26.0
 **New name: LNXcounter is now LNXtracker**
 - **The app is now called LNXtracker** (window, tray, overlay, pop-ups, PDF and PNG exports, backups, texts in every language). Nothing else changes for you: your stats, settings, backups and the *Start with Windows* entry carry on as they were, and the file you download is still named `LNXcounter.exe`, so every install keeps updating by itself.

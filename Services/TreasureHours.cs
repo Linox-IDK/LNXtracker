@@ -39,10 +39,12 @@ public static class TreasureHours
             l.Add(new(U(2026, 11, day, 19), day == 14 ? U(2026, 11, day, 23) : U(2026, 11, day, 21), true));
             l.Add(new(U(2026, 11, day + 1, 2), U(2026, 11, day + 1, 4), true));
         }
+        // Fri 5 Dec "Special" hour (final week): 11:00 AM - 1:20 PM EST (multipliers not shown on the site yet)
+        l.Add(new(U(2026, 12, 5, 16), U(2026, 12, 5, 18, 20), true));
         return l;
     }
 
-    static DateTime U(int y, int m, int d, int h) => new(y, m, d, h, 0, 0, DateTimeKind.Utc);
+    static DateTime U(int y, int m, int d, int h, int min = 0) => new(y, m, d, h, min, 0, DateTimeKind.Utc);
 
     public static TreasureWindow? Next(List<TreasureWindow> all, DateTime nowUtc) => all.FirstOrDefault(w => w.EndUtc > nowUtc);
 }
