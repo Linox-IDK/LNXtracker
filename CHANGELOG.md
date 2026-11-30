@@ -2,6 +2,9 @@
 
 Every update of LNXtracker (called LNXcounter until v1.25.1), newest first. Download any version from the [Releases](../../releases) page.
 
+## v1.27.1
+- **Dec 5 Treasure Hour now shown as on fortnite.bot:** a yellow **SPECIAL** tag next to the date, and its boosts shown as **??x** until Epic announces them (they count as 1x in the odds meanwhile).
+
 ## v1.27.0
 **Weeks 4 and 5**
 - **Weeks 4 and 5 are complete**, with the real names and pictures of every prize. Week 4: Solid Gold Kasane Teto, Solid Gold High Tide and Wavecutter, Gold Lamborghini Urus SE decal, Wellerman, Oscar's Wraps. Week 5: Solid Gold Captain X, Solid Gold Roasted Meat, Gold Mercedes-AMG G 63 decal II, I Follow Rivers (The Magician Remix), Jones and the Straw Hats.

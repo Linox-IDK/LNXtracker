@@ -232,9 +232,9 @@ public class DropsVM : Notify
     /// <summary>How much the Treasure Hour running right now multiplies the odds of a drop (1 when none, or for drops it does not boost).</summary>
     public double Boost(string dropId) => liveHour == null ? 1 : dropId switch
     {
-        "outfit" => liveHour.Outfit,
-        "token" => liveHour.Token,
-        "vehicle" => liveHour.Vehicle,
+        "outfit" => Math.Max(1, liveHour.Outfit),
+        "token" => Math.Max(1, liveHour.Token),
+        "vehicle" => Math.Max(1, liveHour.Vehicle),
         _ => 1,
     };
 
