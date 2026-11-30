@@ -12,7 +12,7 @@
     <Product>LNXtracker</Product>
     <AssemblyTitle>LNXtracker</AssemblyTitle>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.27.1</Version>
+    <Version>1.28.0</Version>
     <NoWarn>$(NoWarn);CS8618;NU1701</NoWarn>
     <!-- memory: workstation non-concurrent GC (no extra GC thread), conserve memory, no PGO instrumentation -->
     <ServerGarbageCollector>false</ServerGarbageCollector>

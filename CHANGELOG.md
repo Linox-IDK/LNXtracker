@@ -2,6 +2,11 @@
 
 Every update of LNXtracker (called LNXcounter until v1.25.1), newest first. Download any version from the [Releases](../../releases) page.
 
+## v1.28.0
+**Golden Week**
+- **New Drops tab: Golden Week**, like on fortnite.bot/treasure. Every week's prizes (weeks 1 to 5) on one page, each with its character, title, found count and the countdown, and you can tick any of them. Above them, the odds list shows all five weeks' pictures in every row, with the Golden Week rates: Gold Outfit 1 in 156,250, back bling 1 in 114, vehicle decal 1 in 1,563, jam track 1 in 78, loading screen 1 in 54, any treasure 1 in 21.
+- Translated into French, Spanish and German.
+
 ## v1.27.1
 - **Dec 5 Treasure Hour now shown as on fortnite.bot:** a yellow **SPECIAL** tag next to the date, and its boosts shown as **??x** until Epic announces them (they count as 1x in the odds meanwhile).
 
