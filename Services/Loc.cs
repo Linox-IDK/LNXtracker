@@ -176,6 +176,7 @@ public static class Loc
         ["NO UPCOMING HOUR"] = new[] { "AUCUNE HEURE À VENIR", "NINGUNA HORA PRÓXIMA", "KEINE STUNDE GEPLANT" },
         ["Nothing announced yet"] = new[] { "Rien d'annoncé pour l'instant", "Nada anunciado todavía", "Noch nichts angekündigt" },
         ["none scheduled"] = new[] { "aucune prévue", "ninguna prevista", "keine geplant" },
+        ["SPECIAL"] = new[] { "SPÉCIALE", "ESPECIAL", "SPEZIAL" },
         ["CONFIRMED"] = new[] { "CONFIRMÉE", "CONFIRMADA", "BESTÄTIGT" },
         ["ESTIMATED"] = new[] { "ESTIMÉE", "ESTIMADA", "GESCHÄTZT" },
         ["ends in {0}"] = new[] { "finit dans {0}", "termina en {0}", "endet in {0}" },

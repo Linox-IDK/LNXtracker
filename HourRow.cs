@@ -11,6 +11,8 @@ public class HourRow : Notify
     public TreasureWindow W { get; }
     string when = "";
     public string When { get => when; private set => Set(ref when, value); }
+    public Visibility SpecialVisible => W.Special ? Visibility.Visible : Visibility.Collapsed;
+    public string SpecialText => Loc.T("SPECIAL");
     public string Outfit { get; }
     public string Token { get; }
     public string Vehicle { get; }
@@ -28,7 +30,7 @@ public class HourRow : Notify
     /// <summary>Writes the time again (the 12 h / 24 h choice changed).</summary>
     public void Reformat() => When = $"{Paris.Day(StartParis)} · {Paris.Range(StartParis, EndParis)}";
 
-    static string Mul(double m) => m.ToString("0.##", CultureInfo.InvariantCulture) + "×";
+    static string Mul(double m) => m <= 0 ? "??×" : m.ToString("0.##", CultureInfo.InvariantCulture) + "×";
 
     static Brush B(string hex) { var b = (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!; b.Freeze(); return b; }
     static readonly Brush NextFg = B("#FFE24F"), NextBg = B("#3B3719"), LiveFg = B("#4ADE80"), LiveBg = B("#153322"),

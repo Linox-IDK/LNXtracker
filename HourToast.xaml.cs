@@ -33,7 +33,7 @@ public partial class HourToast : Window
             var amber = new SolidColorBrush(Color.FromRgb(0xFF, 0xC8, 0x3D));
             Chip.Text = Loc.F("STARTS IN {0} MINUTES", minutes); Chip.Foreground = amber; Dot.Fill = amber;
         }
-        string M(double m) => m.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "×";
+        string M(double m) => m <= 0 ? "??×" : m.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "×";
         Boosts.Text = $"{Loc.T("Outfit")} {M(w.Outfit)}  ·  {Loc.T("Pirate Shop")} {M(w.Token)}  ·  {Loc.T("Vehicle")} {M(w.Vehicle)}";
         var end = Paris.FromUtc(w.EndUtc);
         Ends.Text = minutes > 0 ? Loc.F("Starts at {0} Paris time  ·  click to close", Paris.Clock(Paris.FromUtc(w.StartUtc))) : Loc.F("Until {0} Paris time  ·  click to close", Paris.Clock(end));

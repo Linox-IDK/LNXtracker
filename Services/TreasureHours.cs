@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace LNXcounter.Services;
 
 /// <summary>One Treasure Hour. The multipliers are how much it boosts the odds of the Gold Outfit, the Pirate Shop token and the vehicle decal.</summary>
-public record TreasureWindow(DateTime StartUtc, DateTime EndUtc, bool Confirmed, double Outfit = 7.5, double Token = 1.5, double Vehicle = 10);
+public record TreasureWindow(DateTime StartUtc, DateTime EndUtc, bool Confirmed, double Outfit = 7.5, double Token = 1.5, double Vehicle = 10, bool Special = false);
 
 /// <summary>Fortnite Treasure Hours (the pirate / fortune hour), as listed on fortnite.bot/treasure. Override the list by creating
 /// %APPDATA%\LNXcounter\treasure-hours.json, for example:
@@ -39,8 +39,8 @@ public static class TreasureHours
             l.Add(new(U(2026, 11, day, 19), day == 14 ? U(2026, 11, day, 23) : U(2026, 11, day, 21), true));
             l.Add(new(U(2026, 11, day + 1, 2), U(2026, 11, day + 1, 4), true));
         }
-        // Fri 5 Dec "Special" hour (final week): 11:00 AM - 1:20 PM EST (multipliers not shown on the site yet)
-        l.Add(new(U(2026, 12, 5, 16), U(2026, 12, 5, 18, 20), true));
+        // Fri 5 Dec "Special" hour (final week): 11:00 AM - 1:20 PM EST (multipliers not shown on the site yet: 0 = unknown, shown as ??x)
+        l.Add(new(U(2026, 12, 5, 16), U(2026, 12, 5, 18, 20), true, 0, 0, 0, true));
         return l;
     }
 
