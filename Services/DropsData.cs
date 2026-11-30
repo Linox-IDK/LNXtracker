@@ -56,7 +56,7 @@ public static class DropsData
         AddGizmos(d); return d;
     }
 
-    // Weeks 3 to 5: names only (leaked, not confirmed by Epic yet), no pictures yet, so the tiles show the "?" placeholder.
+    // Weeks not revealed yet would use these names-only items: the tiles show the "?" placeholder.
     static WeekItem Named(string category, string title) => new("unknown", category, title, NoImage: true);
 
     static Dictionary<string, WeekItem> NamedItems(string outfit, string backBling, string car, string jam, string loading, string? video = null, string? song = null)
@@ -87,8 +87,33 @@ public static class DropsData
         };
         AddGizmos(d); return d;
     }
-    static Dictionary<string, WeekItem> Week4Items() => NamedItems("SOLID GOLD KASANE TETO", "SOLID GOLD ROGUE WAVE AND TIDEWALKER", "LAMBORGHINI URUS SE", "SEA SHANTY", "OSCAR'S WRAPS");
-    static Dictionary<string, WeekItem> Week5Items() => NamedItems("SOLID GOLD CAPTAIN X", "ROASTED MEAT", "G-WAGON", "I FOLLOW RIVERS", "JONES AND THE STRAW HATS", "9dzub7uXWl4", "I Follow Rivers · Lykke Li");
+    // Weeks 4 and 5 are fully known too (names and pictures from fortnite.bot/treasure)
+    static Dictionary<string, WeekItem> Week4Items()
+    {
+        var d = new Dictionary<string, WeekItem>
+        {
+            ["token"]   = new("token", "CONSUMABLE", "PIRATE SHOP TOKEN"),
+            ["outfit"]  = new("outfit_w4", "OUTFIT", "SOLID GOLD KASANE TETO"),
+            ["pickaxe"] = new("w4_backbling", "BACK BLING", "SOLID GOLD HIGH TIDE AND WAVECUTTER"),
+            ["vehicle"] = new("w4_car", "CAR DECAL", "GOLD LAMBORGHINI URUS SE DECAL"),
+            ["jam"]     = new("w4_jam", "JAM TRACK", "WELLERMAN"),
+            ["loading"] = new("w4_loading", "LOADING SCREEN", "OSCAR'S WRAPS"),
+        };
+        AddGizmos(d); return d;
+    }
+    static Dictionary<string, WeekItem> Week5Items()
+    {
+        var d = new Dictionary<string, WeekItem>
+        {
+            ["token"]   = new("token", "CONSUMABLE", "PIRATE SHOP TOKEN"),
+            ["outfit"]  = new("outfit_w5", "OUTFIT", "SOLID GOLD CAPTAIN X"),
+            ["pickaxe"] = new("w5_backbling", "BACK BLING", "SOLID GOLD ROASTED MEAT"),
+            ["vehicle"] = new("w5_car", "CAR DECAL", "GOLD MERCEDES-AMG G 63 DECAL II"),
+            ["jam"]     = new("w5_jam", "JAM TRACK", "I FOLLOW RIVERS (THE MAGICIAN REMIX)", false, "9dzub7uXWl4", "I Follow Rivers · Lykke Li"),
+            ["loading"] = new("w5_loading", "LOADING SCREEN", "JONES AND THE STRAW HATS"),
+        };
+        AddGizmos(d); return d;
+    }
 
     // Week boundaries are estimates (assumed 14:00 UTC). Week names come from fortnite.bot/treasure.
     public static readonly List<WeekDef> Weeks = new()
