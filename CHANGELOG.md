@@ -2,6 +2,10 @@
 
 Every update of LNXtracker (called LNXcounter until v1.25.1), newest first. Download any version from the [Releases](../../releases) page.
 
+## v1.28.1
+- **Bonus Treasure Hours tonight** (100 million players): Fri 4 Dec, 6 to 9 PM ET (midnight to 3 AM Paris), with 3x Pirate Shop Access and 15x Gold Outfits (30x, 15x with the 2x Golden Week boost). Added to the countdown and the odds.
+- **Final Treasure Hours** moved to Sat 5 Dec, 11:20 AM to 1:20 PM ET (5:20 to 7:20 PM Paris).
+
 ## v1.28.0
 **Golden Week**
 - **New Drops tab: Golden Week**, like on fortnite.bot/treasure. Every week's prizes (weeks 1 to 5) on one page, each with its character, title, found count and the countdown, and you can tick any of them. Above them, the odds list shows all five weeks' pictures in every row, with the Golden Week rates: Gold Outfit 1 in 156,250, back bling 1 in 114, vehicle decal 1 in 1,563, jam track 1 in 78, loading screen 1 in 54, any treasure 1 in 21.

@@ -39,8 +39,10 @@ public static class TreasureHours
             l.Add(new(U(2026, 11, day, 19), day == 14 ? U(2026, 11, day, 23) : U(2026, 11, day, 21), true));
             l.Add(new(U(2026, 11, day + 1, 2), U(2026, 11, day + 1, 4), true));
         }
-        // Fri 5 Dec "Special" hour (final week): 11:00 AM - 1:20 PM EST (multipliers not shown on the site yet: 0 = unknown, shown as ??x)
-        l.Add(new(U(2026, 12, 5, 16), U(2026, 12, 5, 18, 20), true, 0, 0, 0, true));
+        // Fri 4 Dec, 6-9 PM ET: Bonus Treasure Hours for 100 million players (3x Pirate Shop Access, 30x Gold Outfits = 15x with the 2x Golden Week boost; decal boost not announced: 0 = unknown, shown as ??x)
+        l.Add(new(U(2026, 12, 4, 23), U(2026, 12, 5, 2), true, 15, 3, 0, true));
+        // Sat 5 Dec, 11:20 AM - 1:20 PM ET: the final 10x Treasure Hours (boosts not detailed yet)
+        l.Add(new(U(2026, 12, 5, 16, 20), U(2026, 12, 5, 18, 20), true, 0, 0, 0, true));
         return l;
     }
 
